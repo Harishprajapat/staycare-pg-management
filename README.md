@@ -97,9 +97,30 @@ cd ../client
 npm install
 ```
 
-### 3. Seed Development Data (Optional, Development Only)
+### 3. Provision Initial Management Account (Non-Destructive)
 
-Ensure MongoDB is running, then run:
+To securely create the first `management` account in your MongoDB database **without** deleting or modifying existing records:
+
+```bash
+cd server
+npm run setup:manager
+```
+
+You will be prompted interactively for the manager's name, email, phone, and password (hidden input). You can also pass operator-supplied flags (and optionally link an existing property by its code):
+
+```bash
+npm run setup:manager -- --name "Your Name" --email "manager@yourdomain.com" --phone "+91 90000 00000" --password "your-strong-password" --property "SC-KRM"
+```
+
+- Refuses to run if any `management` or `admin` account already exists.
+- Refuses to overwrite any existing account with the same email.
+- Validates any specified property against the `Property` collection.
+
+### 4. Seed Development Data (Destructive — Demo/Empty DB Only)
+
+> **WARNING (Destructive):** `npm run seed` **deletes all existing records** across all collections (`User`, `Property`, `Room`, `Complaint`, `ActivityLog`, `Notification`) before inserting demo data. Do **not** run it on a database with data you want to preserve.
+
+Ensure MongoDB is running, then run (only on a disposable dev database):
 ```bash
 cd server
 npm run seed
@@ -107,7 +128,7 @@ npm run seed
 This populates sample PG properties, rooms, students, management users, complaints, activity logs, and notifications.
 > **Note**: Do not run the seed script in production (`NODE_ENV=production`).
 
-### 4. Run the Application
+### 5. Run the Application
 
 Open two terminals:
 

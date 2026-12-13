@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { Building2, ArrowRight } from 'lucide-react';
+import { Building2 } from 'lucide-react';
 import toast from 'react-hot-toast';
 import api from '../../api/axios';
 import { useAuth } from '../../context/AuthContext';
@@ -47,7 +47,7 @@ export default function StudentRegisterPage() {
     setSubmitting(true);
     try {
       await register(form);
-      toast.success('Account created successfully!');
+      toast.success('Account created successfully');
       navigate('/student');
     } catch (err) {
       toast.error(err.message);
@@ -57,61 +57,63 @@ export default function StudentRegisterPage() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 flex flex-col justify-center py-10 px-4 sm:px-6 lg:px-8">
-      <div className="sm:mx-auto sm:w-full sm:max-w-lg text-center">
-        <div className="mx-auto w-12 h-12 rounded-xl bg-indigo-600 text-white flex items-center justify-center shadow-md">
-          <Building2 className="w-7 h-7" />
+    <div className="min-h-screen bg-[#FAFAFA] flex flex-col justify-center py-10 px-4 sm:px-6">
+      <div className="sm:mx-auto sm:w-full sm:max-w-md">
+        <div className="flex items-center gap-2.5 justify-center mb-6">
+          <div className="w-8 h-8 rounded-md bg-slate-900 text-white flex items-center justify-center">
+            <Building2 className="w-4 h-4" />
+          </div>
+          <span className="text-base font-semibold tracking-tight text-slate-900">StayCare</span>
         </div>
-        <h2 className="mt-4 text-2xl font-bold text-slate-900 tracking-tight">
-          Student Registration
-        </h2>
-        <p className="mt-1.5 text-sm text-slate-600">
-          Register your StayCare resident profile to submit maintenance requests
-        </p>
-      </div>
 
-      <div className="mt-7 sm:mx-auto sm:w-full sm:max-w-lg">
-        <div className="bg-white py-8 px-6 shadow-sm border border-slate-200 rounded-2xl sm:px-10">
-          <form className="space-y-4" onSubmit={handleSubmit}>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div className="bg-white border border-slate-200 rounded-lg shadow-xs p-6 sm:p-7">
+          <div className="mb-5">
+            <h1 className="text-lg font-semibold text-slate-900">Create Resident Account</h1>
+            <p className="text-xs text-slate-500 mt-1">
+              Register with your PG property and room details.
+            </p>
+          </div>
+
+          <form className="space-y-3.5" onSubmit={handleSubmit}>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label className="block text-sm font-medium text-slate-700 mb-1">Full Name</label>
+                <label className="block text-xs font-medium text-slate-700 mb-1">Full Name</label>
                 <input
                   type="text"
                   required
                   value={form.name}
                   onChange={(e) => setForm({ ...form, name: e.target.value })}
                   placeholder="Aarav Patel"
-                  className="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                  className="w-full px-3 py-2 text-sm border border-slate-300 rounded-md focus:outline-none focus:border-slate-900"
                 />
               </div>
               <div>
-                <label className="block text-sm font-medium text-slate-700 mb-1">Phone Number</label>
+                <label className="block text-xs font-medium text-slate-700 mb-1">Phone</label>
                 <input
                   type="tel"
                   required
                   value={form.phone}
                   onChange={(e) => setForm({ ...form, phone: e.target.value })}
                   placeholder="+91 98765 43210"
-                  className="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                  className="w-full px-3 py-2 text-sm border border-slate-300 rounded-md focus:outline-none focus:border-slate-900"
                 />
               </div>
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-slate-700 mb-1">Email Address</label>
+              <label className="block text-xs font-medium text-slate-700 mb-1">Email</label>
               <input
                 type="email"
                 required
                 value={form.email}
                 onChange={(e) => setForm({ ...form, email: e.target.value })}
                 placeholder="aarav@student.in"
-                className="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                className="w-full px-3 py-2 text-sm border border-slate-300 rounded-md focus:outline-none focus:border-slate-900"
               />
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-slate-700 mb-1">PG Property</label>
+              <label className="block text-xs font-medium text-slate-700 mb-1">PG Property</label>
               <select
                 value={form.propertyId}
                 onChange={(e) => {
@@ -122,28 +124,28 @@ export default function StudentRegisterPage() {
                     building: prop?.buildings?.[0] || 'Block A',
                   });
                 }}
-                className="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-white"
+                className="w-full px-3 py-2 text-sm border border-slate-300 rounded-md bg-white focus:outline-none focus:border-slate-900"
               >
                 {properties.length === 0 ? (
                   <option value="">Default StayCare Property</option>
                 ) : (
                   properties.map((p) => (
                     <option key={p._id} value={p._id}>
-                      {p.name} ({p.code})
+                      {p.name}
                     </option>
                   ))
                 )}
               </select>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div className="grid grid-cols-2 gap-3">
               <div>
-                <label className="block text-sm font-medium text-slate-700 mb-1">Building / Block</label>
+                <label className="block text-xs font-medium text-slate-700 mb-1">Building</label>
                 {selectedProperty?.buildings?.length > 0 ? (
                   <select
                     value={form.building}
                     onChange={(e) => setForm({ ...form, building: e.target.value })}
-                    className="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-white"
+                    className="w-full px-3 py-2 text-sm border border-slate-300 rounded-md bg-white focus:outline-none focus:border-slate-900"
                   >
                     {selectedProperty.buildings.map((b) => (
                       <option key={b} value={b}>
@@ -157,26 +159,28 @@ export default function StudentRegisterPage() {
                     required
                     value={form.building}
                     onChange={(e) => setForm({ ...form, building: e.target.value })}
-                    className="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                    className="w-full px-3 py-2 text-sm border border-slate-300 rounded-md"
                   />
                 )}
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-slate-700 mb-1">Room Number</label>
+                <label className="block text-xs font-medium text-slate-700 mb-1">
+                  Room Number
+                </label>
                 <input
                   type="text"
                   required
                   value={form.roomNumber}
                   onChange={(e) => setForm({ ...form, roomNumber: e.target.value })}
                   placeholder="101"
-                  className="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                  className="w-full px-3 py-2 text-sm border border-slate-300 rounded-md focus:outline-none focus:border-slate-900"
                 />
               </div>
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-slate-700 mb-1">Password</label>
+              <label className="block text-xs font-medium text-slate-700 mb-1">Password</label>
               <input
                 type="password"
                 required
@@ -184,24 +188,23 @@ export default function StudentRegisterPage() {
                 value={form.password}
                 onChange={(e) => setForm({ ...form, password: e.target.value })}
                 placeholder="Minimum 6 characters"
-                className="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                className="w-full px-3 py-2 text-sm border border-slate-300 rounded-md focus:outline-none focus:border-slate-900"
               />
             </div>
 
             <button
               type="submit"
               disabled={submitting}
-              className="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-lg text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-700 disabled:opacity-60 cursor-pointer transition-colors"
+              className="w-full py-2 px-4 rounded-md text-sm font-medium text-white bg-slate-900 hover:bg-slate-800 disabled:opacity-60 cursor-pointer transition-colors"
             >
-              <span>{submitting ? 'Creating Account...' : 'Create Account'}</span>
-              <ArrowRight className="w-4 h-4" />
+              {submitting ? 'Creating account...' : 'Create account'}
             </button>
           </form>
 
-          <p className="mt-5 text-center text-sm text-slate-600">
-            Already registered?{' '}
-            <Link to="/login" className="font-semibold text-indigo-600 hover:text-indigo-800">
-              Sign in here
+          <p className="mt-4 pt-4 border-t border-slate-100 text-center text-xs text-slate-500">
+            Already have an account?{' '}
+            <Link to="/login" className="font-medium text-slate-800 hover:underline">
+              Sign in
             </Link>
           </p>
         </div>

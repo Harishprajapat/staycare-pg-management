@@ -1,4 +1,4 @@
-import { Clock, UserCheck, ArrowRight } from 'lucide-react';
+import { Clock, UserCheck } from 'lucide-react';
 import { formatDateTime } from '../utils/constants';
 import { StatusBadge } from './StatusBadge';
 
@@ -12,47 +12,39 @@ export default function ActivityTimeline({ logs = [] }) {
   }
 
   return (
-    <div className="relative pl-6 space-y-6 before:content-[''] before:absolute before:left-2.5 before:top-2 before:bottom-2 before:w-0.5 before:bg-slate-200">
+    <div className="relative pl-5 space-y-4 before:content-[''] before:absolute before:left-[7px] before:top-2 before:bottom-2 before:w-px before:bg-slate-200">
       {logs.map((log, index) => (
         <div key={log._id || index} className="relative">
           <span
-            className={`absolute -left-[22px] top-1 w-3.5 h-3.5 rounded-full border-2 border-white shadow-sm ${
+            className={`absolute -left-[18px] top-1.5 w-2.5 h-2.5 rounded-full ring-4 ring-white ${
               log.newStatus === 'Resolved' || log.newStatus === 'Closed'
-                ? 'bg-emerald-500'
+                ? 'bg-emerald-600'
                 : log.newStatus === 'In Progress'
                 ? 'bg-amber-500'
-                : 'bg-indigo-600'
+                : 'bg-slate-400'
             }`}
           />
 
-          <div className="bg-slate-50/80 border border-slate-200/80 rounded-lg p-3.5">
+          <div className="bg-white border border-slate-200/90 rounded-lg p-3.5">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <span className="text-sm font-semibold text-slate-900">{log.action}</span>
-              <span className="inline-flex items-center gap-1 text-xs text-slate-500">
-                <Clock className="w-3.5 h-3.5" />
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="text-xs font-semibold text-slate-900">{log.action}</span>
+                {log.newStatus && <StatusBadge status={log.newStatus} />}
+              </div>
+              <span className="inline-flex items-center gap-1 text-[11px] text-slate-500">
+                <Clock className="w-3 h-3" />
                 {formatDateTime(log.timestamp)}
               </span>
             </div>
 
-            {(log.previousStatus || log.newStatus) && (
-              <div className="flex flex-wrap items-center gap-2 mt-2">
-                {log.previousStatus && <StatusBadge status={log.previousStatus} />}
-                {log.previousStatus && log.newStatus && (
-                  <ArrowRight className="w-3.5 h-3.5 text-slate-400" />
-                )}
-                {log.newStatus && <StatusBadge status={log.newStatus} />}
-              </div>
-            )}
-
             {log.remarks && (
-              <p className="text-sm text-slate-700 mt-2 leading-relaxed">{log.remarks}</p>
+              <p className="text-xs text-slate-600 mt-1.5 leading-relaxed">{log.remarks}</p>
             )}
 
-            <div className="flex items-center gap-1.5 mt-2.5 text-xs text-slate-500">
-              <UserCheck className="w-3.5 h-3.5 text-slate-400" />
+            <div className="flex items-center gap-1.5 mt-2 text-[11px] text-slate-400">
+              <UserCheck className="w-3 h-3" />
               <span>
-                {log.performedByName}{' '}
-                <span className="capitalize text-slate-400">({log.performedByRole})</span>
+                {log.performedByName} ({log.performedByRole})
               </span>
             </div>
           </div>

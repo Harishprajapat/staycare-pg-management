@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { KeyRound, ArrowLeft, CheckCircle2 } from 'lucide-react';
+import { Building2, CheckCircle2 } from 'lucide-react';
 import toast from 'react-hot-toast';
 import api from '../../api/axios';
 
@@ -46,25 +46,29 @@ export default function ForgotPasswordPage() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 flex flex-col justify-center py-12 px-4 sm:px-6 lg:px-8">
-      <div className="sm:mx-auto sm:w-full sm:max-w-md text-center">
-        <div className="mx-auto w-12 h-12 rounded-xl bg-indigo-600 text-white flex items-center justify-center shadow-md">
-          <KeyRound className="w-6 h-6" />
+    <div className="min-h-screen bg-[#FAFAFA] flex flex-col justify-center py-12 px-4 sm:px-6">
+      <div className="sm:mx-auto sm:w-full sm:max-w-sm">
+        <div className="flex items-center gap-2.5 justify-center mb-6">
+          <div className="w-8 h-8 rounded-md bg-slate-900 text-white flex items-center justify-center">
+            <Building2 className="w-4 h-4" />
+          </div>
+          <span className="text-base font-semibold tracking-tight text-slate-900">StayCare</span>
         </div>
-        <h2 className="mt-4 text-2xl font-bold text-slate-900">Reset Password</h2>
-        <p className="mt-1.5 text-sm text-slate-600">
-          {step === 1
-            ? 'Enter your registered email to receive a reset token'
-            : 'Enter your reset token and choose a new password'}
-        </p>
-      </div>
 
-      <div className="mt-8 sm:mx-auto sm:w-full sm:max-w-md">
-        <div className="bg-white py-8 px-6 shadow-sm border border-slate-200 rounded-2xl sm:px-10">
+        <div className="bg-white border border-slate-200 rounded-lg shadow-xs p-6 sm:p-7">
+          <div className="mb-5">
+            <h1 className="text-lg font-semibold text-slate-900">Reset Password</h1>
+            <p className="text-xs text-slate-500 mt-1">
+              {step === 1
+                ? 'Enter your registered email to request a reset token.'
+                : 'Enter the reset token and choose a new password.'}
+            </p>
+          </div>
+
           {step === 1 ? (
-            <form onSubmit={handleRequestReset} className="space-y-5">
+            <form onSubmit={handleRequestReset} className="space-y-4">
               <div>
-                <label className="block text-sm font-medium text-slate-700 mb-1.5">
+                <label className="block text-xs font-medium text-slate-700 mb-1">
                   Registered Email
                 </label>
                 <input
@@ -73,40 +77,40 @@ export default function ForgotPasswordPage() {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="you@example.com"
-                  className="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                  className="w-full px-3 py-2 text-sm border border-slate-300 rounded-md focus:outline-none focus:border-slate-900"
                 />
               </div>
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full py-2.5 px-4 rounded-lg text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-700 disabled:opacity-60 cursor-pointer"
+                className="w-full py-2 px-4 rounded-md text-sm font-medium text-white bg-slate-900 hover:bg-slate-800 disabled:opacity-60 cursor-pointer"
               >
-                {loading ? 'Generating Token...' : 'Request Reset Token'}
+                {loading ? 'Requesting...' : 'Request Reset Token'}
               </button>
             </form>
           ) : (
-            <form onSubmit={handleResetPassword} className="space-y-4">
+            <form onSubmit={handleResetPassword} className="space-y-3.5">
               {devTokenHint && (
-                <div className="p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-xs text-emerald-800 flex items-start gap-2">
+                <div className="p-3 rounded-md bg-emerald-50 border border-emerald-200 text-xs text-emerald-800 flex items-start gap-2">
                   <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5 text-emerald-600" />
                   <div>
-                    <p className="font-semibold">Development Mode Reset Token:</p>
+                    <p className="font-medium">Dev Mode Reset Token:</p>
                     <p className="font-mono break-all mt-0.5">{devTokenHint}</p>
                   </div>
                 </div>
               )}
               <div>
-                <label className="block text-sm font-medium text-slate-700 mb-1">Reset Token</label>
+                <label className="block text-xs font-medium text-slate-700 mb-1">Reset Token</label>
                 <input
                   type="text"
                   required
                   value={token}
                   onChange={(e) => setToken(e.target.value)}
-                  className="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-lg font-mono focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                  className="w-full px-3 py-2 text-sm border border-slate-300 rounded-md font-mono"
                 />
               </div>
               <div>
-                <label className="block text-sm font-medium text-slate-700 mb-1">New Password</label>
+                <label className="block text-xs font-medium text-slate-700 mb-1">New Password</label>
                 <input
                   type="password"
                   required
@@ -114,26 +118,22 @@ export default function ForgotPasswordPage() {
                   value={newPassword}
                   onChange={(e) => setNewPassword(e.target.value)}
                   placeholder="Minimum 6 characters"
-                  className="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                  className="w-full px-3 py-2 text-sm border border-slate-300 rounded-md"
                 />
               </div>
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full py-2.5 px-4 rounded-lg text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-700 disabled:opacity-60 cursor-pointer"
+                className="w-full py-2 px-4 rounded-md text-sm font-medium text-white bg-slate-900 hover:bg-slate-800 disabled:opacity-60 cursor-pointer"
               >
                 {loading ? 'Updating...' : 'Reset Password'}
               </button>
             </form>
           )}
 
-          <div className="mt-6 text-center">
-            <Link
-              to="/login"
-              className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-600 hover:text-slate-900"
-            >
-              <ArrowLeft className="w-3.5 h-3.5" />
-              Back to Sign In
+          <div className="mt-5 pt-4 border-t border-slate-100 text-center">
+            <Link to="/login" className="text-xs font-medium text-slate-500 hover:text-slate-900">
+              ← Back to Sign in
             </Link>
           </div>
         </div>

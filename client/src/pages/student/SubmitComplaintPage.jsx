@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
-import { UploadCloud, X, Send, AlertCircle } from 'lucide-react';
+import { useNavigate, Link } from 'react-router-dom';
+import { UploadCloud, X, ArrowLeft, AlertCircle } from 'lucide-react';
 import toast from 'react-hot-toast';
 import DashboardLayout from '../../components/DashboardLayout';
 import { studentNavItems } from './studentNav';
@@ -36,7 +36,7 @@ export default function SubmitComplaintPage() {
         continue;
       }
       if (file.size > 5 * 1024 * 1024) {
-        toast.error(`${file.name} exceeds the 5MB size limit.`);
+        toast.error(`${file.name} exceeds the 5MB limit.`);
         continue;
       }
       validFiles.push(file);
@@ -57,11 +57,11 @@ export default function SubmitComplaintPage() {
     e.preventDefault();
 
     if (!title.trim()) {
-      toast.error('Please enter a complaint title.');
+      toast.error('Please enter a problem title.');
       return;
     }
     if (description.trim().length < 10) {
-      toast.error('Please describe the problem in at least 10 characters.');
+      toast.error('Please describe the issue in at least 10 characters.');
       return;
     }
 
@@ -78,7 +78,7 @@ export default function SubmitComplaintPage() {
         headers: { 'Content-Type': 'multipart/form-data' },
       });
 
-      toast.success(`Complaint ${data.complaint.complaintId} submitted!`);
+      toast.success(`Complaint ${data.complaint.complaintId} submitted`);
       navigate(`/student/complaints/${data.complaint._id}`);
     } catch (err) {
       toast.error(err.message);
@@ -88,58 +88,47 @@ export default function SubmitComplaintPage() {
   };
 
   return (
-    <DashboardLayout navItems={studentNavItems} title="Submit Maintenance Complaint">
-      <div className="max-w-3xl mx-auto">
-        <div className="bg-white border border-slate-200 rounded-2xl shadow-xs p-6 sm:p-8">
-          <div className="mb-6">
-            <h2 className="text-lg font-bold text-slate-900">Report a Maintenance Issue</h2>
-            <p className="text-sm text-slate-500 mt-1">
-              Provide accurate details so our maintenance team can resolve your issue promptly.
+    <DashboardLayout navItems={studentNavItems} title="Submit Complaint">
+      <div className="max-w-2xl mx-auto">
+        <div className="mb-4">
+          <Link
+            to="/student"
+            className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-600 hover:text-slate-900"
+          >
+            <ArrowLeft className="w-3.5 h-3.5" />
+            Back to Home
+          </Link>
+        </div>
+
+        <div className="bg-white border border-slate-200 rounded-lg p-6">
+          <div className="mb-5 pb-4 border-b border-slate-100">
+            <h2 className="text-base font-semibold text-slate-900">Report a Maintenance Issue</h2>
+            <p className="text-xs text-slate-500 mt-1">
+              {user?.propertyId?.name || 'StayCare PG'} · {user?.building || 'Main'} · Room{' '}
+              <span className="font-medium text-slate-700">{user?.roomNumber || 'N/A'}</span>
             </p>
           </div>
 
           {!user?.roomNumber && (
-            <div className="mb-6 p-4 rounded-xl bg-amber-50 border border-amber-200 flex items-start gap-3 text-sm text-amber-800">
-              <AlertCircle className="w-5 h-5 shrink-0 text-amber-600 mt-0.5" />
-              <div>
-                Your profile does not have a room number assigned yet. Please contact PG management
-                to assign your room before submitting a complaint.
-              </div>
+            <div className="mb-5 p-3.5 rounded-md bg-amber-50 border border-amber-200 flex items-start gap-2.5 text-xs text-amber-800">
+              <AlertCircle className="w-4 h-4 shrink-0 text-amber-600 mt-0.5" />
+              <span>
+                Your account does not have an assigned room number yet. Please contact PG
+                management before submitting a complaint.
+              </span>
             </div>
           )}
 
-          <form onSubmit={handleSubmit} className="space-y-5">
-            {/* Auto-populated Room Info */}
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 p-4 rounded-xl bg-slate-50 border border-slate-200/80">
-              <div>
-                <span className="block text-xs font-medium text-slate-500">PG Property</span>
-                <span className="text-sm font-semibold text-slate-900">
-                  {user?.propertyId?.name || 'Unassigned'}
-                </span>
-              </div>
-              <div>
-                <span className="block text-xs font-medium text-slate-500">Building / Block</span>
-                <span className="text-sm font-semibold text-slate-900">
-                  {user?.building || 'Main'}
-                </span>
-              </div>
-              <div>
-                <span className="block text-xs font-medium text-slate-500">Room Number</span>
-                <span className="text-sm font-semibold text-indigo-700">
-                  {user?.roomNumber || 'N/A'}
-                </span>
-              </div>
-            </div>
-
+          <form onSubmit={handleSubmit} className="space-y-4">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label className="block text-sm font-medium text-slate-700 mb-1.5">
+                <label className="block text-xs font-medium text-slate-700 mb-1">
                   Complaint Category <span className="text-rose-500">*</span>
                 </label>
                 <select
                   value={category}
                   onChange={(e) => setCategory(e.target.value)}
-                  className="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                  className="w-full px-3 py-2 text-sm border border-slate-300 rounded-md bg-white focus:outline-none focus:border-slate-900"
                 >
                   {COMPLAINT_CATEGORIES.map((cat) => (
                     <option key={cat} value={cat}>
@@ -150,13 +139,13 @@ export default function SubmitComplaintPage() {
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-slate-700 mb-1.5">
-                  Priority Level <span className="text-rose-500">*</span>
+                <label className="block text-xs font-medium text-slate-700 mb-1">
+                  Urgency (Optional)
                 </label>
                 <select
                   value={priority}
                   onChange={(e) => setPriority(e.target.value)}
-                  className="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                  className="w-full px-3 py-2 text-sm border border-slate-300 rounded-md bg-white focus:outline-none focus:border-slate-900"
                 >
                   {COMPLAINT_PRIORITIES.map((p) => (
                     <option key={p} value={p}>
@@ -168,8 +157,8 @@ export default function SubmitComplaintPage() {
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-slate-700 mb-1.5">
-                Complaint Title <span className="text-rose-500">*</span>
+              <label className="block text-xs font-medium text-slate-700 mb-1">
+                Problem Title <span className="text-rose-500">*</span>
               </label>
               <input
                 type="text"
@@ -177,14 +166,14 @@ export default function SubmitComplaintPage() {
                 maxLength={150}
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
-                placeholder="e.g., Ceiling fan making loud noise or AC not cooling"
-                className="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                placeholder="e.g., Ceiling fan making noise or tap leaking"
+                className="w-full px-3 py-2 text-sm border border-slate-300 rounded-md focus:outline-none focus:border-slate-900"
               />
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-slate-700 mb-1.5">
-                Detailed Problem Description <span className="text-rose-500">*</span>
+              <label className="block text-xs font-medium text-slate-700 mb-1">
+                Problem Description <span className="text-rose-500">*</span>
               </label>
               <textarea
                 required
@@ -192,25 +181,26 @@ export default function SubmitComplaintPage() {
                 maxLength={2000}
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
-                placeholder="Describe when the issue started, exact location in the room, and any relevant details..."
-                className="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                placeholder="Describe what happened and where in your room the issue is located..."
+                className="w-full px-3 py-2 text-sm border border-slate-300 rounded-md focus:outline-none focus:border-slate-900"
               />
-              <p className="text-xs text-slate-400 mt-1 text-right">
-                {description.length}/2000 characters
+              <p className="text-[11px] text-slate-400 mt-1 text-right">
+                {description.length}/2000
               </p>
             </div>
 
-            {/* Image Upload */}
             <div>
-              <label className="block text-sm font-medium text-slate-700 mb-1.5">
-                Supporting Images (Optional, up to 5 images, max 5MB each)
+              <label className="block text-xs font-medium text-slate-700 mb-1">
+                Upload Photo (Optional)
               </label>
-              <label className="flex flex-col items-center justify-center border-2 border-dashed border-slate-300 rounded-xl p-6 cursor-pointer hover:border-indigo-400 hover:bg-indigo-50/30 transition-colors">
-                <UploadCloud className="w-8 h-8 text-slate-400 mb-2" />
-                <span className="text-sm font-medium text-slate-700">
-                  Click to upload photos of the issue
+              <label className="flex flex-col items-center justify-center border border-dashed border-slate-300 rounded-md p-5 cursor-pointer hover:border-slate-400 hover:bg-slate-50/70 transition-colors">
+                <UploadCloud className="w-6 h-6 text-slate-400 mb-1.5" />
+                <span className="text-xs font-medium text-slate-700">
+                  Click to upload supporting photos
                 </span>
-                <span className="text-xs text-slate-400 mt-1">JPG, PNG, WebP or GIF</span>
+                <span className="text-[11px] text-slate-400 mt-0.5">
+                  Up to 5 images (JPG, PNG, WebP · max 5MB each)
+                </span>
                 <input
                   type="file"
                   accept="image/*"
@@ -221,19 +211,19 @@ export default function SubmitComplaintPage() {
               </label>
 
               {previews.length > 0 && (
-                <div className="mt-4 grid grid-cols-2 sm:grid-cols-5 gap-3">
+                <div className="mt-3 grid grid-cols-3 sm:grid-cols-5 gap-2.5">
                   {previews.map((src, idx) => (
                     <div
                       key={idx}
-                      className="relative group rounded-lg overflow-hidden border border-slate-200 aspect-square bg-slate-100"
+                      className="relative rounded-md overflow-hidden border border-slate-200 aspect-square bg-slate-100"
                     >
                       <img src={src} alt="Preview" className="w-full h-full object-cover" />
                       <button
                         type="button"
                         onClick={() => removeFile(idx)}
-                        className="absolute top-1 right-1 p-1 rounded-full bg-slate-900/70 text-white hover:bg-rose-600 cursor-pointer"
+                        className="absolute top-1 right-1 p-0.5 rounded-full bg-slate-900/75 text-white hover:bg-rose-600 cursor-pointer"
                       >
-                        <X className="w-3.5 h-3.5" />
+                        <X className="w-3 h-3" />
                       </button>
                     </div>
                   ))}
@@ -241,21 +231,20 @@ export default function SubmitComplaintPage() {
               )}
             </div>
 
-            <div className="pt-2 flex items-center justify-end gap-3">
+            <div className="pt-3 border-t border-slate-100 flex items-center justify-end gap-2.5">
               <button
                 type="button"
                 onClick={() => navigate('/student')}
-                className="px-4 py-2.5 text-sm font-medium text-slate-700 bg-white border border-slate-300 rounded-lg hover:bg-slate-50 cursor-pointer"
+                className="px-3.5 py-2 text-xs font-medium text-slate-700 bg-white border border-slate-300 rounded-md hover:bg-slate-50 cursor-pointer"
               >
                 Cancel
               </button>
               <button
                 type="submit"
                 disabled={submitting || !user?.roomNumber}
-                className="inline-flex items-center gap-2 px-6 py-2.5 rounded-lg text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-700 disabled:opacity-60 cursor-pointer transition-colors"
+                className="px-4 py-2 rounded-md text-xs font-medium text-white bg-slate-900 hover:bg-slate-800 disabled:opacity-60 cursor-pointer transition-colors"
               >
-                <Send className="w-4 h-4" />
-                <span>{submitting ? 'Submitting...' : 'Submit Complaint'}</span>
+                {submitting ? 'Submitting...' : 'Submit Complaint'}
               </button>
             </div>
           </form>

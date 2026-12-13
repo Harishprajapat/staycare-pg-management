@@ -8,15 +8,25 @@ const { Complaint } = require('../models/Complaint');
 const ActivityLog = require('../models/ActivityLog');
 const Notification = require('../models/Notification');
 
+/**
+ * DESTRUCTIVE DEVELOPMENT-ONLY SEED SCRIPT
+ *
+ * WARNING: This script deletes ALL existing records in Notification, ActivityLog,
+ * Complaint, Room, User, and Property collections before inserting demo data.
+ * Never run this against a database with data you want to keep.
+ *
+ * To safely create your initial management account on an existing database, use:
+ *   npm run setup:manager
+ */
 const seedDatabase = async () => {
   if (process.env.NODE_ENV === 'production') {
-    console.error('Refusing to run seed script in production environment.');
+    console.error('Refusing to run destructive seed script in production environment.');
     process.exit(1);
   }
 
   await connectDB();
 
-  console.log('Clearing existing development data...');
+  console.log('WARNING: Clearing ALL existing data in development database...');
   await Promise.all([
     Notification.deleteMany({}),
     ActivityLog.deleteMany({}),
