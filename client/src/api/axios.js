@@ -1,6 +1,8 @@
 import axios from 'axios';
 
-const API_BASE_URL = import.meta.env.VITE_API_URL || '/api';
+// Production requests must stay on the Vercel origin so its rewrite can
+// proxy the request (and the browser's HTTP-only cookie) to the API server.
+const API_BASE_URL = import.meta.env.PROD ? '/api' : import.meta.env.VITE_API_URL || '/api';
 
 const api = axios.create({
   baseURL: API_BASE_URL,
@@ -18,6 +20,7 @@ api.interceptors.response.use(
   }
 );
 
-export const UPLOADS_BASE_URL = import.meta.env.VITE_UPLOADS_URL || '';
+// Production upload URLs are same-origin and are forwarded by vercel.json.
+export const UPLOADS_BASE_URL = import.meta.env.PROD ? '' : import.meta.env.VITE_UPLOADS_URL || '';
 
 export default api;

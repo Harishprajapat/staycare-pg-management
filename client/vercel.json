@@ -5,6 +5,10 @@
       "destination": "https://staycare-pg-management.onrender.com/api/:path*"
     },
     {
+      "source": "/socket.io/:path*",
+      "destination": "https://staycare-pg-management.onrender.com/socket.io/:path*"
+    },
+    {
       "source": "/uploads/:path*",
       "destination": "https://staycare-pg-management.onrender.com/uploads/:path*"
     },
@@ -12,5 +16,19 @@
       "source": "/(.*)",
       "destination": "/index.html"
     }
+  ],
+  "headers": [
+    {
+      "source": "/api/:path*",
+      "headers": [
+        { "key": "x-vercel-enable-rewrite-caching", "value": "0" }
+      ]
+    },
+    {
+      "source": "/socket.io/:path*",
+      "headers": [
+        { "key": "x-vercel-enable-rewrite-caching", "value": "0" }
+      ]
+    }
   ]
-}   
+}

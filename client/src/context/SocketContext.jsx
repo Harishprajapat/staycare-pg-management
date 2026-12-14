@@ -37,7 +37,11 @@ export const SocketProvider = ({ children }) => {
 
     fetchNotifications();
 
-    const socketUrl = import.meta.env.VITE_SOCKET_URL || window.location.origin;
+    // Use the Vercel origin in production so /socket.io is proxied to Render
+    // with the same host-scoped HTTP-only cookie as the REST API.
+    const socketUrl = import.meta.env.PROD
+      ? window.location.origin
+      : import.meta.env.VITE_SOCKET_URL || window.location.origin;
     const newSocket = io(socketUrl, {
       withCredentials: true,
       transports: ['websocket', 'polling'],
