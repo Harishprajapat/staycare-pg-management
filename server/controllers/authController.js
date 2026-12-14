@@ -18,7 +18,7 @@ const sendAuthResponse = (res, statusCode, user, message = 'Success') => {
   res.cookie('staycare_token', token, {
     httpOnly: true,
     secure: isProd,
-    sameSite: isProd ? 'strict' : 'lax',
+    sameSite: isProd ? 'none' : 'lax',
     maxAge: 7 * 24 * 60 * 60 * 1000,
   });
 
@@ -134,7 +134,7 @@ const login = async (req, res, next) => {
 const logout = (req, res) => {
   res.clearCookie('staycare_token', {
     httpOnly: true,
-    sameSite: process.env.NODE_ENV === 'production' ? 'strict' : 'lax',
+    sameSite: process.env.NODE_ENV === 'production' ? 'none' : 'lax',
     secure: process.env.NODE_ENV === 'production',
   });
   res.status(200).json({
